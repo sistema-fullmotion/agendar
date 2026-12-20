@@ -41,6 +41,15 @@ header img{height:44px;width:auto;display:block}
            padding:7px 14px;font-size:13px;font-weight:700;color:var(--ink)}
 .selo b{color:var(--turq)}
 
+/* video de apresentacao: o JS escolhe a versao de celular (em pe) ou computador (deitada) */
+.filme{position:relative;margin-top:26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+       background:#000;aspect-ratio:16/9}
+.filme.em-pe{aspect-ratio:9/16;max-height:78vh;max-width:calc(78vh*9/16);margin-left:auto;margin-right:auto}
+.filme video{display:block;width:100%;height:100%;object-fit:cover}
+.filme button{position:absolute;right:12px;bottom:12px;background:var(--turq);color:#03191D;border:0;
+       border-radius:999px;padding:10px 16px;font:800 13px/1 inherit;font-family:inherit;cursor:pointer}
+.filme button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
 /* as tres portas */
 .portas{display:grid;gap:12px;margin-top:30px}
 @media(min-width:760px){.portas{grid-template-columns:repeat(3,1fr)}}
@@ -154,6 +163,26 @@ j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefo
       <span><b>450</b> avaliações reais</span>
       <span><b>3.000</b> pacientes atendidos</span>
     </div>
+
+    <div class="filme" id="filme">
+      <video id="filme-v" muted autoplay loop playsinline preload="metadata"
+        aria-label="Vídeo de apresentação da Fullmotion: avaliação e treino"></video>
+      <button type="button" id="filme-som">&#128266; Ativar som</button>
+    </div>
+    <script>
+    (function(){
+      var c=document.getElementById("filme"),v=document.getElementById("filme-v"),b=document.getElementById("filme-som");
+      var cel=window.matchMedia("(max-width: 767px), (orientation: portrait)").matches;
+      if(cel)c.className+=" em-pe";
+      var t=cel?"celular":"computador";
+      v.poster="video/capa-"+t+".webp";v.src="video/apresentacao-"+t+".mp4";
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.autoplay=false;v.controls=true;}
+      b.addEventListener("click",function(){
+        if(v.muted){v.muted=false;v.currentTime=0;v.play();b.innerHTML="&#128264; Sem som";}
+        else{v.muted=true;b.innerHTML="&#128266; Ativar som";}
+      });
+    })();
+    </script>
 
     <div class="portas"><a class="porta" href="https://wa.me/5521971238701?text=Ol%C3%A1%21%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fullmotion.%20Estou%20com%20dor." data-porta="dor"><strong>Estou com dor</strong><span>Dor que volta, rigidez, travamento ou medo de piorar</span><em>Marcar avaliação &rsaquo;</em></a><a class="porta" href="https://wa.me/5521971238701?text=Ol%C3%A1%21%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fullmotion.%20Quero%20prevenir%20les%C3%A3o." data-porta="prevencao"><strong>Quero prevenir</strong><span>Rotina puxada, histórico de lesão ou postura que incomoda</span><em>Marcar avaliação &rsaquo;</em></a><a class="porta" href="https://wa.me/5521971238701?text=Ol%C3%A1%21%20Quero%20marcar%20uma%20avalia%C3%A7%C3%A3o%20na%20Fullmotion.%20Quero%20melhorar%20minha%20performance." data-porta="performance"><strong>Quero performance</strong><span>Correr, treinar e competir sem parar no meio do caminho</span><em>Marcar avaliação &rsaquo;</em></a></div>
   </div>
